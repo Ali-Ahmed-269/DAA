@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celebrity Finder — DAA Project</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       TOP NAVIGATION BAR
+  ═══════════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <div class="navbar__inner">
+
+      <!-- Brand / Logo -->
+      <a href="#" class="navbar__brand" id="nav-logo" data-view="home">
+        <span class="navbar__brand-icon" aria-hidden="true">★</span>
+        <span class="navbar__brand-text">Celebrity<strong>Finder</strong></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="navbar__links" role="navigation" aria-label="Main navigation">
+        <a href="#" class="nav-link active" data-view="home">Home</a>
+        <a href="#" class="nav-link" data-view="algorithms">Algorithm Lab</a>
+        <a href="#" class="nav-link" data-view="how-to-play">How to Play</a>
+        <a href="#" class="nav-link" data-view="about">About</a>
+      </nav>
+
+      <!-- Right-side controls -->
+      <div class="navbar__controls">
+        <!-- Theme Toggle Button -->
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark/light mode"
+          title="Toggle theme"
+        >
+          <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">☀</span>
+          <span class="theme-toggle__icon theme-toggle__icon--dark"  aria-hidden="true">☽</span>
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+      </div>
+
+    </div><!-- /.navbar__inner -->
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav class="mobile-menu__links" role="navigation" aria-label="Mobile navigation">
+        <a href="#" class="mobile-nav-link active" data-view="home">Home</a>
+        <a href="#" class="mobile-nav-link" data-view="algorithms">Algorithm Lab</a>
+        <a href="#" class="mobile-nav-link" data-view="how-to-play">How to Play</a>
+        <a href="#" class="mobile-nav-link" data-view="about">About</a>
+      </nav>
+    </div>
+
+  </header><!-- /.navbar -->
+
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT — view panels are toggled
+       by JavaScript; only one is visible at a time
+  ═══════════════════════════════════════════ -->
+  <main class="main-content" id="main-content" role="main">
+
+    <!-- ─────────────────────────────────────────
+         VIEW: HOME
+    ───────────────────────────────────────── -->
+    <section class="view active" id="view-home" aria-labelledby="home-heading">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero__badge">DAA Interactive Project</div>
+        <h1 class="hero__title" id="home-heading">
+          Find the<br />
+          <span class="hero__title--accent">Celebrity</span>
+        </h1>
+        <p class="hero__subtitle">
+          A graph-theory puzzle where one person knows everyone — but no one knows them.<br />
+          Discover who it is using smart algorithms and social deduction.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero__actions">
+          <!-- Play Game — disabled placeholder until Phase 3 -->
+          <button class="btn btn--primary btn--lg" disabled title="Coming in Phase 3">
+            ▶ Play Game
+          </button>
+          <button class="btn btn--outline btn--lg" data-view="algorithms">
+            Open Algorithm Lab
+          </button>
+          <button class="btn btn--ghost btn--lg" data-view="how-to-play">
+            How to Play
+          </button>
+        </div>
+      </div><!-- /.hero -->
+
+      <!-- Feature Cards -->
+      <div class="features" aria-label="Project features">
+
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 class="feature-card__title">Brute Force</h3>
+          <p class="feature-card__desc">
+            O(n²) pair-wise comparison — exhaustive, guaranteed, educational.
+          </p>
+          <span class="feature-card__badge">Θ(n²) worst</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">▲</div>
+          <h3 class="feature-card__title">Elimination (Decrease &amp; Conquer)</h3>
+          <p class="feature-card__desc">
+            Θ(n) pairwise elimination — progressively remove non-celebrities, then verify the survivor.
+          </p>
+          <span class="feature-card__badge">Θ(n)</span>
+        </article>
+
+      </div><!-- /.features -->
+
+      <!-- Stats Row -->
+      <div class="stats-row" aria-label="Project statistics">
+        <div class="stat">
+          <span class="stat__value">2</span>
+          <span class="stat__label">Algorithms</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">2</span>
+          <span class="stat__label">Game Modes</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">Θ(n)</span>
+          <span class="stat__label">Best Complexity</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">∞</span>
+          <span class="stat__label">Replayable</span>
+        </div>
+      </div>
+
+    </section><!-- /#view-home -->
+
+
+    <!-- ─────────────────────────────────────────
+         VIEW: ALGORITHM LAB
+    ───────────────────────────────────────── -->
+    <section class="view" id="view-algorithms" aria-labelledby="algo-heading" hidden>
+
+      <div class="page-header">
+        <h2 class="page-header__title" id="algo-heading">Algorithm Lab</h2>
+        <p class="page-header__sub">
+          Select an algorithm to study its behaviour and complexity.
+        </p>
+      </div>
+
+      <div class="algo-grid">
+
+        <!-- Brute Force Card -->
+        <article class="algo-card" tabindex="0" aria-label="Brute Force algorithm">
+          <div class="algo-card__header algo-card__header--red">
+            <span class="algo-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <div>
+              <h3 class="algo-card__name">Brute Force</h3>
+              <span class="algo-card__complexity">Best Θ(n) · Worst Θ(n²) · O(1) space</span>
+            </div>
+          </div>
+          <p class="algo-card__desc">
+            Compare every ordered pair (i, j). If person i knows person j — i is eliminated.
+            If person j does not know person i — j is eliminated. The last candidate is verified.
+          </p>
+          <div class="algo-card__steps">
+            <span class="step-pill">1. Pair all people</span>
+            <span class="step-pill">2. Apply know-rule</span>
+            <span class="step-pill">3. Verify survivor</span>
+          </div>
+          <button class="btn btn--primary algo-card__btn" disabled>
+            Visualization coming soon
+          </button>
+        </article>
+
+        <!-- Elimination (Decrease and Conquer) Card -->
+        <article class="algo-card" tabindex="0" aria-label="Elimination Decrease and Conquer algorithm">
+          <div class="algo-card__header algo-card__header--dark">
+            <span class="algo-card__icon" aria-hidden="true">▲</span>
+            <div>
+              <h3 class="algo-card__name">Elimination (Decrease &amp; Conquer)</h3>
+              <span class="algo-card__complexity">Θ(n) time · O(1) space</span>
+            </div>
+          </div>
+          <p class="algo-card__desc">
+            Uses the Decrease and Conquer paradigm to find the celebrity in two passes.
+            <strong>Pass 1 — Elimination:</strong> Ask pairwise KNOWS questions to progressively
+            eliminate non-celebrity candidates until one survivor remains.
+            <strong>Pass 2 — Verification:</strong> Confirm the survivor is truly known by
+            everyone and knows nobody, guaranteeing correctness.
+            Worst-case queries: <strong>3(n−1)</strong>; actual count depends on the input.
+          </p>
+          <div class="algo-card__steps">
+            <span class="step-pill">1. Pairwise elimination</span>
+            <span class="step-pill">2. One survivor remains</span>
+            <span class="step-pill">3. Verify candidate</span>
+          </div>
+          <button class="btn btn--primary algo-card__btn" disabled>
+            Visualization coming soon
+          </button>
+        </article>
+
+      </div><!-- /.algo-grid -->
+
+      <!-- Complexity Comparison Table -->
+      <div class="complexity-table-wrap">
+        <h3 class="section-title">Complexity Comparison</h3>
+        <table class="complexity-table" role="table" aria-label="Algorithm complexity comparison">
+          <thead>
+            <tr>
+              <th scope="col">Algorithm</th>
+              <th scope="col">Best time</th>
+              <th scope="col">Worst time</th>
+              <th scope="col">Space</th>
+              <th scope="col">Query bound</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Brute Force</td>
+              <td><span class="badge badge--green">Θ(n)</span></td>
+              <td><span class="badge badge--red">Θ(n²)</span></td>
+              <td>O(1)</td>
+              <td>see actual count</td>
+            </tr>
+            <tr>
+              <td>Elimination (Decrease &amp; Conquer)</td>
+              <td><span class="badge badge--green">Θ(n)</span></td>
+              <td><span class="badge badge--green">Θ(n)</span></td>
+              <td>O(1)</td>
+              <td>≤ 3(n−1)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section><!-- /#view-algorithms -->
+
+
+    <!-- ─────────────────────────────────────────
+         VIEW: HOW TO PLAY
+    ───────────────────────────────────────── -->
+    <section class="view" id="view-how-to-play" aria-labelledby="htp-heading" hidden>
+
+      <div class="page-header">
+        <h2 class="page-header__title" id="htp-heading">How to Play</h2>
+        <p class="page-header__sub">Master the art of finding the celebrity.</p>
+      </div>
+
+      <!-- Rule Definition Box -->
+      <div class="rule-box" role="region" aria-label="Celebrity definition">
+        <div class="rule-box__icon" aria-hidden="true">★</div>
+        <div>
+          <h3 class="rule-box__title">The Celebrity Rule</h3>
+          <p class="rule-box__text">
+            A <strong>celebrity</strong> is a person who is <em>known by everyone</em> in the group,
+            but <em>knows nobody</em> themselves. There is at most one celebrity in any group.
+          </p>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div class="steps-list" role="list" aria-label="Game steps">
+
+        <div class="step-item" role="listitem">
+          <div class="step-item__number" aria-hidden="true">01</div>
+          <div class="step-item__content">
+            <h3 class="step-item__title">Choose a Mode</h3>
+            <p class="step-item__desc">
+              Pick <strong>Player Mode</strong> to solve the puzzle yourself, or
+              <strong>Algorithm Lab</strong> to watch an algorithm deduce the celebrity step by step.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item" role="listitem">
+          <div class="step-item__number" aria-hidden="true">02</div>
+          <div class="step-item__content">
+            <h3 class="step-item__title">Select Group Size</h3>
+            <p class="step-item__desc">
+              Choose how many people are in the group (e.g., 4–20). A random relationship
+              matrix is generated where a celebrity may or may not exist in the group.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item" role="listitem">
+          <div class="step-item__number" aria-hidden="true">03</div>
+          <div class="step-item__content">
+            <h3 class="step-item__title">Ask Questions</h3>
+            <p class="step-item__desc">
+              In Player Mode, choose two people: "Does <em>A</em> know <em>B</em>?"
+              The answer is revealed and updates your deduction. Use as few queries as possible.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item" role="listitem">
+          <div class="step-item__number" aria-hidden="true">04</div>
+          <div class="step-item__content">
+            <h3 class="step-item__title">Make Your Guess</h3>
+            <p class="step-item__desc">
+              When confident, name the celebrity. The game reveals the relationship matrix
+              and shows your score compared to the optimal algorithm.
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /.steps-list -->
+
+      <!-- Mode Cards -->
+      <h3 class="section-title">Game Modes</h3>
+      <div class="mode-cards">
+
+        <div class="mode-card mode-card--player">
+          <div class="mode-card__icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h4 class="mode-card__title">Player Mode</h4>
+          <p class="mode-card__desc">
+            You are the detective. Ask relationship questions strategically and 
+            identify the celebrity using your own deduction skills.
+          </p>
+          <ul class="mode-card__list">
+            <li>Interactive questioning</li>
+            <li>Score tracking</li>
+            <li>Efficiency rating</li>
+          </ul>
+          <button class="btn btn--primary" disabled>Coming soon</button>
+        </div>
+
+        <div class="mode-card mode-card--algo">
+          <div class="mode-card__icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h4 class="mode-card__title">Algorithm Mode</h4>
+          <p class="mode-card__desc">
+            Watch a chosen algorithm solve the problem step-by-step with 
+            animated visualisation and real-time query counting.
+          </p>
+          <ul class="mode-card__list">
+            <li>Step-by-step animation</li>
+            <li>Query counter</li>
+            <li>Complexity breakdown</li>
+          </ul>
+          <button class="btn btn--outline" data-view="algorithms">Explore Lab</button>
+        </div>
+
+      </div><!-- /.mode-cards -->
+
+    </section><!-- /#view-how-to-play -->
+
+
+    <!-- ─────────────────────────────────────────
+         VIEW: ABOUT
+    ───────────────────────────────────────── -->
+    <section class="view" id="view-about" aria-labelledby="about-heading" hidden>
+
+      <div class="page-header">
+        <h2 class="page-header__title" id="about-heading">About This Project</h2>
+        <p class="page-header__sub">Design and Analysis of Algorithms – Assignment #4, Bahria University, Islamabad Campus</p>
+      </div>
+
+      <!-- Project Card -->
+      <div class="about-card">
+        <div class="about-card__col">
+          <h3 class="about-card__title">The Celebrity Problem</h3>
+          <p class="about-card__text">
+            The <strong>Celebrity Problem</strong> is a classical problem in computer science
+            that sits at the intersection of graph theory and algorithm design. It is commonly
+            used to illustrate how the same problem can be solved with dramatically different
+            time complexities depending on the chosen strategy.
+          </p>
+          <p class="about-card__text">
+            In a group of <em>n</em> people, we want to find the person (if any) who is known
+            by all others, yet knows no one. The challenge: we can only ask binary
+            "does A know B?" queries and must minimise total queries.
+          </p>
+        </div>
+        <div class="about-card__col">
+          <h3 class="about-card__title">Project Goals</h3>
+          <ul class="about-list">
+            <li>Implement and compare 2 algorithms: Brute Force and Elimination</li>
+            <li>Visualise query elimination in real time</li>
+            <li>Compare theoretical vs. empirical query counts</li>
+            <li>Build an educational interactive interface</li>
+            <li>Demonstrate DAA concepts in a playful context</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <h3 class="section-title">Technology Stack</h3>
+      <div class="tech-pills" role="list" aria-label="Technologies used">
+        <span class="tech-pill" role="listitem">HTML5</span>
+        <span class="tech-pill" role="listitem">CSS3</span>
+        <span class="tech-pill" role="listitem">Vanilla JavaScript</span>
+        <span class="tech-pill" role="listitem">CSS Variables</span>
+        <span class="tech-pill" role="listitem">Responsive Design</span>
+      </div>
+
+      <!-- Phase Roadmap -->
+      <h3 class="section-title">Development Roadmap</h3>
+      <div class="roadmap" role="list" aria-label="Development phases">
+
+        <div class="roadmap-item roadmap-item--done" role="listitem">
+          <div class="roadmap-item__dot" aria-hidden="true"></div>
+          <div class="roadmap-item__content">
+            <span class="roadmap-item__phase">Phase 1</span>
+            <span class="roadmap-item__title">UI Foundation</span>
+            <span class="roadmap-item__status roadmap-item__status--done">Complete</span>
+          </div>
+        </div>
+
+        <div class="roadmap-item roadmap-item--done" role="listitem">
+          <div class="roadmap-item__dot" aria-hidden="true"></div>
+          <div class="roadmap-item__content">
+            <span class="roadmap-item__phase">Phase 2</span>
+            <span class="roadmap-item__title">Data and Relationship Matrix</span>
+            <span class="roadmap-item__status roadmap-item__status--done">Complete</span>
+          </div>
+        </div>
+
+        <div class="roadmap-item" role="listitem">
+          <div class="roadmap-item__dot" aria-hidden="true"></div>
+          <div class="roadmap-item__content">
+            <span class="roadmap-item__phase">Phase 3</span>
+            <span class="roadmap-item__title">Player Mode</span>
+            <span class="roadmap-item__status">Upcoming</span>
+          </div>
+        </div>
+
+        <div class="roadmap-item" role="listitem">
+          <div class="roadmap-item__dot" aria-hidden="true"></div>
+          <div class="roadmap-item__content">
+            <span class="roadmap-item__phase">Phase 4</span>
+            <span class="roadmap-item__title">Algorithm Implementations</span>
+            <span class="roadmap-item__status">Upcoming</span>
+          </div>
+        </div>
+
+        <div class="roadmap-item" role="listitem">
+          <div class="roadmap-item__dot" aria-hidden="true"></div>
+          <div class="roadmap-item__content">
+            <span class="roadmap-item__phase">Phase 5</span>
+            <span class="roadmap-item__title">Algorithm Visualizer</span>
+            <span class="roadmap-item__status">Upcoming</span>
+          </div>
+        </div>
+
+        <div class="roadmap-item" role="listitem">
+          <div class="roadmap-item__dot" aria-hidden="true"></div>
+          <div class="roadmap-item__content">
+            <span class="roadmap-item__phase">Phase 6</span>
+            <span class="roadmap-item__title">Performance Comparison</span>
+            <span class="roadmap-item__status">Upcoming</span>
+          </div>
+        </div>
+
+        <div class="roadmap-item" role="listitem">
+          <div class="roadmap-item__dot" aria-hidden="true"></div>
+          <div class="roadmap-item__content">
+            <span class="roadmap-item__phase">Phase 7</span>
+            <span class="roadmap-item__title">Testing and Polish</span>
+            <span class="roadmap-item__status">Upcoming</span>
+          </div>
+        </div>
+
+      </div><!-- /.roadmap -->
+
+    </section><!-- /#view-about -->
+
+  </main><!-- /#main-content -->
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <p class="footer__copy">
+        <span class="footer__brand">★ CelebrityFinder</span> — DAA University Project · Bahria University
+      </p>
+      <p class="footer__note">Built with HTML5 · CSS3 · Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript — loaded at bottom so the DOM is ready -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
