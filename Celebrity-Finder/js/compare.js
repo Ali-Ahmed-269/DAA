@@ -135,7 +135,7 @@ var Compare = (function () {
       var bfFormula = '';
       var elimFormula = '';
       if (isWorstCase) {
-        bfFormula = String(((r.n - 1) * (r.n + 4)) / 2);
+        bfFormula = String(r.n * r.n - 1);
         elimFormula = String(3 * (r.n - 1));
       }
       html +=

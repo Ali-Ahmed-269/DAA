@@ -145,16 +145,18 @@ var Visualizer = (function () {
 
   /**
    * getWorstCaseFormulaValue — computes theoretical worst-case query count.
+   * Brute Force worst case: n²-1 (PDF Assignment #3).
+   * Elimination worst case: 3(n-1).
    */
   function getWorstCaseFormulaValue(algo, n) {
     if (algo === 'brute-force') {
       return {
-        label: '(n−1)(n+4)/2',
-        value: ((n - 1) * (n + 4)) / 2
+        label: 'n\u00B2\u22121',
+        value: n * n - 1
       };
     }
     return {
-      label: '3(n−1)',
+      label: '3(n\u22121)',
       value: 3 * (n - 1)
     };
   }

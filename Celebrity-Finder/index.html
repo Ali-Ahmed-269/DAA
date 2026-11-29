@@ -117,7 +117,7 @@
           </div>
           <h3 class="feature-card__title">Brute Force</h3>
           <p class="feature-card__desc">
-            2(n-1) best, Θ(n²) worst — tests each candidate in turn until one survives.
+            best n · worst between n²-1 and 2n(n-1) — tests each candidate using two questions per pair until one survives.
           </p>
           <span class="feature-card__badge">Θ(n²) worst</span>
         </article>
@@ -126,7 +126,7 @@
           <div class="feature-card__icon" aria-hidden="true">▲</div>
           <h3 class="feature-card__title">Elimination (Decrease &amp; Conquer)</h3>
           <p class="feature-card__desc">
-            ≤ 3(n-1) queries in Θ(n) time — eliminate non-celebrities pairwise, then verify the survivor.
+            n to 3(n-1) queries in Θ(n) time — eliminate non-celebrities pairwise, then verify the survivor.
           </p>
           <span class="feature-card__badge">Θ(n)</span>
         </article>
@@ -206,12 +206,12 @@
             </div>
           </div>
           <p class="algo-card__desc">
-            Uses the Decrease and Conquer paradigm to find the celebrity in two passes.
-            <strong>Pass 1 — Elimination:</strong> Ask pairwise KNOWS questions to progressively
+            Uses the Decrease and Conquer paradigm to find the celebrity in two phases.
+            <strong>Phase 1 — Elimination:</strong> Ask pairwise KNOWS questions to progressively
             eliminate non-celebrity candidates until one survivor remains.
-            <strong>Pass 2 — Verification:</strong> Confirm the survivor is truly known by
+            <strong>Phase 2 — Verification:</strong> Confirm the survivor is truly known by
             everyone and knows nobody, guaranteeing correctness.
-            Worst-case queries: <strong>≤ 3(n-1)</strong>; actual count depends on the input.
+            Queries: <strong>n to 3(n-1)</strong>; actual count depends on the input.
           </p>
           <div class="algo-card__steps">
             <span class="step-pill">1. Pairwise elimination</span>
@@ -244,20 +244,20 @@
               <td><span class="badge badge--green">Θ(n)</span></td>
               <td><span class="badge badge--red">Θ(n²)</span></td>
               <td>O(1)</td>
-              <td>2(n-1) best · (n-1)(n+4)/2 on the worst-case preset</td>
+              <td>best n · worst between n²-1 and 2n(n-1)</td>
             </tr>
             <tr>
               <td>Elimination (Decrease &amp; Conquer)</td>
               <td><span class="badge badge--green">Θ(n)</span></td>
               <td><span class="badge badge--green">Θ(n)</span></td>
               <td>O(1)</td>
-              <td>≤ 3(n-1)</td>
+              <td>n to 3(n-1)</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="play-section-hint" style="margin-top: 0.75rem;">
-        Query counts are measured from real KNOWS() calls. The worst-case preset is the input from Assignment #3, not the only input that gives Θ(n²) for Brute Force.
+        Query counts are measured from real KNOWS() calls. For the worst-case preset (Assignment #3): Brute Force = n²-1, Elimination = 3(n-1).
       </p>
 
       <div style="text-align: center; margin-top: 1.5rem;">
@@ -934,10 +934,10 @@
   <script src="js/data.js?v=2"></script>
   <script src="js/game.js?v=2"></script>
   <script src="js/player-ui.js?v=2"></script>
-  <script src="algorithms/bruteForce.js?v=2"></script>
-  <script src="algorithms/elimination.js?v=2"></script>
-  <script src="js/visualizer.js?v=2"></script>
-  <script src="js/compare.js?v=4"></script>
+  <script src="algorithms/bruteForce.js?v=3"></script>
+  <script src="algorithms/elimination.js?v=3"></script>
+  <script src="js/visualizer.js?v=3"></script>
+  <script src="js/compare.js?v=5"></script>
   <script src="js/app.js?v=4"></script>
 
 </body>
