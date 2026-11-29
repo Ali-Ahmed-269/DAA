@@ -70,6 +70,11 @@ function showView(viewId, extra) {
   if (viewId === 'visualizer' && typeof Visualizer !== 'undefined' && Visualizer.onEnterView) {
     Visualizer.onEnterView(extra);
   }
+
+  /* Notify Compare module when navigating to Compare view */
+  if (viewId === 'compare' && typeof Compare !== 'undefined' && Compare.onEnterView) {
+    Compare.onEnterView();
+  }
 }
 
 
@@ -258,6 +263,11 @@ function closeMobileMenu() {
 
   if (!menu || !burger) return;
 
+  /* Move focus out of the drawer before hiding it from assistive tech */
+  if (document.activeElement && menu.contains(document.activeElement)) {
+    burger.focus();
+  }
+
   menu.classList.remove('is-open');
   menu.setAttribute('aria-hidden', 'true');
   burger.classList.remove('is-open');
@@ -360,7 +370,6 @@ function init() {
     '%c★ CelebrityFinder — Ready',
     'color: #E6002D; font-weight: bold; font-size: 14px;'
   );
-  console.log('Navigation, theme switching, and mobile menu are active.');
 }
 
 

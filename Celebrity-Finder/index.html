@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Celebrity Finder — DAA Project</title>
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body>
 
@@ -117,7 +117,7 @@
           </div>
           <h3 class="feature-card__title">Brute Force</h3>
           <p class="feature-card__desc">
-            O(n²) pair-wise comparison — exhaustive, guaranteed, educational.
+            2(n-1) best, Θ(n²) worst — tests each candidate in turn until one survives.
           </p>
           <span class="feature-card__badge">Θ(n²) worst</span>
         </article>
@@ -126,7 +126,7 @@
           <div class="feature-card__icon" aria-hidden="true">▲</div>
           <h3 class="feature-card__title">Elimination (Decrease &amp; Conquer)</h3>
           <p class="feature-card__desc">
-            Θ(n) pairwise elimination — progressively remove non-celebrities, then verify the survivor.
+            ≤ 3(n-1) queries in Θ(n) time — eliminate non-celebrities pairwise, then verify the survivor.
           </p>
           <span class="feature-card__badge">Θ(n)</span>
         </article>
@@ -211,14 +211,14 @@
             eliminate non-celebrity candidates until one survivor remains.
             <strong>Pass 2 — Verification:</strong> Confirm the survivor is truly known by
             everyone and knows nobody, guaranteeing correctness.
-            Worst-case queries: <strong>3(n−1)</strong>; actual count depends on the input.
+            Worst-case queries: <strong>≤ 3(n-1)</strong>; actual count depends on the input.
           </p>
           <div class="algo-card__steps">
             <span class="step-pill">1. Pairwise elimination</span>
             <span class="step-pill">2. One survivor remains</span>
             <span class="step-pill">3. Verify candidate</span>
           </div>
-          <button class="btn btn--primary algo-card__btn" data-view="visualizer" data-algo="brute-force">
+          <button class="btn btn--primary algo-card__btn" data-view="visualizer" data-algo="elimination">
             Open visualizer
           </button>
         </article>
@@ -259,6 +259,13 @@
       <p class="play-section-hint" style="margin-top: 0.75rem;">
         Query counts are measured from real KNOWS() calls. The worst-case preset is the input from Assignment #3, not the only input that gives Θ(n²) for Brute Force.
       </p>
+
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <button class="btn btn--primary" data-view="compare">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: -3px; margin-right: 4px;"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Compare algorithms
+        </button>
+      </div>
 
     </section><!-- /#view-algorithms -->
 
@@ -304,8 +311,9 @@
           <div class="step-item__content">
             <h3 class="step-item__title">Select Group Size</h3>
             <p class="step-item__desc">
-              Choose how many people are in the group (e.g., 4–20). A random relationship
-              matrix is generated where a celebrity may or may not exist in the group.
+              In Player Mode, choose a difficulty: <strong>Easy (5)</strong>, <strong>Medium (8)</strong>,
+              or <strong>Hard (12)</strong>. In the Algorithm Lab, you can test any size from 4 to 20.
+              A relationship matrix is generated where a celebrity may or may not exist.
             </p>
           </div>
         </div>
@@ -456,39 +464,39 @@
           </div>
         </div>
 
-        <div class="roadmap-item" role="listitem">
+        <div class="roadmap-item roadmap-item--done" role="listitem">
           <div class="roadmap-item__dot" aria-hidden="true"></div>
           <div class="roadmap-item__content">
             <span class="roadmap-item__phase">Phase 4</span>
             <span class="roadmap-item__title">Algorithm Implementations</span>
-            <span class="roadmap-item__status">Upcoming</span>
+            <span class="roadmap-item__status roadmap-item__status--done">Complete</span>
           </div>
         </div>
 
-        <div class="roadmap-item" role="listitem">
+        <div class="roadmap-item roadmap-item--done" role="listitem">
           <div class="roadmap-item__dot" aria-hidden="true"></div>
           <div class="roadmap-item__content">
             <span class="roadmap-item__phase">Phase 5</span>
             <span class="roadmap-item__title">Algorithm Visualizer</span>
-            <span class="roadmap-item__status">Upcoming</span>
+            <span class="roadmap-item__status roadmap-item__status--done">Complete</span>
           </div>
         </div>
 
-        <div class="roadmap-item" role="listitem">
+        <div class="roadmap-item roadmap-item--done" role="listitem">
           <div class="roadmap-item__dot" aria-hidden="true"></div>
           <div class="roadmap-item__content">
             <span class="roadmap-item__phase">Phase 6</span>
             <span class="roadmap-item__title">Performance Comparison</span>
-            <span class="roadmap-item__status">Upcoming</span>
+            <span class="roadmap-item__status roadmap-item__status--done">Complete</span>
           </div>
         </div>
 
-        <div class="roadmap-item" role="listitem">
+        <div class="roadmap-item roadmap-item--done" role="listitem">
           <div class="roadmap-item__dot" aria-hidden="true"></div>
           <div class="roadmap-item__content">
             <span class="roadmap-item__phase">Phase 7</span>
             <span class="roadmap-item__title">Testing and Polish</span>
-            <span class="roadmap-item__status">Upcoming</span>
+            <span class="roadmap-item__status roadmap-item__status--done">Complete</span>
           </div>
         </div>
 
@@ -819,6 +827,94 @@
 
     </section><!-- /#view-visualizer -->
 
+
+    <!-- ═══════════════════════════════════════════
+         VIEW 6 — COMPARE (Performance Comparison)
+    ═══════════════════════════════════════════ -->
+    <section class="view" id="view-compare" aria-labelledby="cmp-heading" hidden>
+
+      <div class="page-header">
+        <h2 class="page-header__title" id="cmp-heading">Performance Comparison</h2>
+        <p class="page-header__sub">
+          Run both algorithms side by side and compare real query counts.
+        </p>
+        <button class="btn btn--outline" id="cmp-back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: -2px; margin-right: 2px;"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Algorithm Lab
+        </button>
+      </div>
+
+      <!-- Game-ended notice (hidden by default) -->
+      <div class="viz-notice" id="cmp-game-notice" hidden>
+        Running the comparison ended your current game.
+      </div>
+
+      <!-- Error banner (hidden by default) -->
+      <div class="viz-count-error" id="cmp-error" hidden></div>
+
+      <!-- Setup bar -->
+      <div class="cmp-setup card">
+        <div class="cmp-setup__grid">
+          <div class="cmp-setup__field">
+            <label class="cmp-label" for="cmp-scenario-select">Scenario</label>
+            <select id="cmp-scenario-select" class="play-select">
+              <option value="worst-case" selected>Worst case</option>
+              <option value="celebrity">Celebrity exists</option>
+              <option value="no-celebrity">No celebrity</option>
+            </select>
+          </div>
+
+          <div class="cmp-setup__field">
+            <label class="cmp-label" for="cmp-n-slider">Max n: <span id="cmp-n-value">10</span></label>
+            <input type="range" id="cmp-n-slider" class="viz-slider" min="4" max="20" value="10" />
+          </div>
+
+          <div class="cmp-setup__field cmp-setup__field--btn">
+            <button class="btn btn--primary" id="cmp-run-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: -2px; margin-right: 2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Run comparison
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results table -->
+      <div class="card cmp-results-card" style="overflow-x: auto;">
+        <h3 class="play-panel__title">Query Counts</h3>
+        <table class="complexity-table cmp-table" role="table" aria-label="Query count comparison">
+          <thead>
+            <tr>
+              <th scope="col">n</th>
+              <th scope="col">Brute Force</th>
+              <th scope="col">Elimination</th>
+              <th scope="col" class="cmp-formula-col">BF formula</th>
+              <th scope="col" class="cmp-formula-col">Elim formula</th>
+            </tr>
+          </thead>
+          <tbody id="cmp-table-body">
+            <tr><td colspan="5" class="history-empty">Click "Run comparison" to generate data.</td></tr>
+          </tbody>
+        </table>
+        <p class="play-section-hint" style="margin-top: 0.5rem;">
+          Counts are measured from real KNOWS() calls.
+          <span id="cmp-random-note" hidden>
+            Values for random scenarios vary by input.
+          </span>
+        </p>
+      </div>
+
+      <!-- Graph -->
+      <div class="card cmp-graph-card">
+        <h3 class="play-panel__title">Query Count Graph</h3>
+        <div class="cmp-graph-scroll">
+          <div id="cmp-graph" class="cmp-graph">
+            <p class="history-empty">Run a comparison to see the graph.</p>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /#view-compare -->
+
   </main><!-- /#main-content -->
 
 
@@ -841,7 +937,8 @@
   <script src="algorithms/bruteForce.js?v=2"></script>
   <script src="algorithms/elimination.js?v=2"></script>
   <script src="js/visualizer.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/compare.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 
 </body>
 </html>

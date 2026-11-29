@@ -1976,6 +1976,10 @@ em     { font-style: italic; }
   background: var(--bg-surface-alt);
 }
 
+.viz-algo-btn:focus {
+  outline: none;
+}
+
 .viz-algo-btn:focus-visible {
   outline:        2px solid var(--color-red);
   outline-offset: -2px;
@@ -1992,6 +1996,10 @@ em     { font-style: italic; }
   height:       6px;
   accent-color: var(--color-red);
   cursor:       pointer;
+}
+
+.viz-slider:focus {
+  outline: none;
 }
 
 .viz-slider:focus-visible {
@@ -2379,5 +2387,169 @@ em     { font-style: italic; }
     width:     38px;
     height:    38px;
     font-size: 0.82rem;
+  }
+}
+
+
+/* ============================================================
+   20. COMPARE VIEW (Phase 6)
+   ============================================================ */
+
+/* Setup bar */
+.cmp-setup {
+  margin-bottom: var(--space-4);
+}
+.cmp-setup__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--space-4);
+  align-items: end;
+}
+.cmp-setup__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.cmp-setup__field--btn {
+  justify-content: flex-end;
+}
+.cmp-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Results card */
+.cmp-results-card {
+  margin-bottom: var(--space-4);
+}
+.cmp-table td,
+.cmp-table th {
+  text-align: center;
+}
+
+/* Graph card */
+.cmp-graph-card {
+  margin-bottom: var(--space-4);
+}
+.cmp-graph-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.cmp-graph {
+  min-height: 120px;
+}
+
+/* SVG graph styles */
+.cmp-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cmp-grid-line {
+  stroke: #E0E0E0;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.cmp-axis {
+  stroke: #666666;
+  stroke-width: 1.5;
+}
+.cmp-axis-label {
+  fill: #555555;
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+.cmp-axis-title {
+  fill: #555555;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+.cmp-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cmp-line--bf {
+  stroke: #E6002D;
+}
+.cmp-line--elim {
+  stroke: #4B5563;
+}
+.cmp-dot--bf {
+  fill: #E6002D;
+}
+.cmp-dot--elim {
+  fill: #4B5563;
+}
+
+/* Dark theme overrides for graph */
+[data-theme="dark"] .cmp-grid-line {
+  stroke: #333333;
+}
+[data-theme="dark"] .cmp-axis {
+  stroke: #888888;
+}
+[data-theme="dark"] .cmp-axis-label,
+[data-theme="dark"] .cmp-axis-title {
+  fill: #B0B0B0;
+}
+[data-theme="dark"] .cmp-line--bf {
+  stroke: #E6002D;
+}
+[data-theme="dark"] .cmp-dot--bf {
+  fill: #E6002D;
+}
+[data-theme="dark"] .cmp-line--elim {
+  stroke: #D1D5DB;
+}
+[data-theme="dark"] .cmp-dot--elim {
+  fill: #D1D5DB;
+}
+
+/* Legend */
+.cmp-legend {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.cmp-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.cmp-legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+.cmp-legend-swatch--bf {
+  background: #E6002D;
+}
+.cmp-legend-swatch--elim {
+  background: #4B5563;
+}
+[data-theme="dark"] .cmp-legend-swatch--elim {
+  background: #D1D5DB;
+}
+
+/* Formula columns hidden by default; JS unhides for worst-case */
+.cmp-formula-col[hidden] {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .cmp-setup__grid {
+    grid-template-columns: 1fr;
+  }
+  .cmp-svg {
+    min-width: 480px;
   }
 }

@@ -70,3 +70,4 @@ function elimination(n, knows, trace) {
   if (trace) trace.push({ action: 'found', candidate: candidate, stage: 'verify-known-by-all', note: 'Person ' + candidate + ' is the celebrity.' });
   return candidate;
 }
+
