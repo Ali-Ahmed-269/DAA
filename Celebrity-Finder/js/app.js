@@ -30,7 +30,7 @@
  * @param {string} viewId - The value of the data-view attribute
  *                          e.g. "home", "algorithms", "how-to-play", "about"
  */
-function showView(viewId) {
+function showView(viewId, extra) {
   /* Build the full section ID: "home" → "view-home" */
   var sectionId = 'view-' + viewId;
 
@@ -60,6 +60,16 @@ function showView(viewId) {
 
   /* Close mobile menu if it is open */
   closeMobileMenu();
+
+  /* Notify Player Mode UI when navigating to Play view */
+  if (viewId === 'play' && typeof PlayerUI !== 'undefined' && PlayerUI.onEnterView) {
+    PlayerUI.onEnterView();
+  }
+
+  /* Notify Algorithm Visualizer when navigating to Visualizer view */
+  if (viewId === 'visualizer' && typeof Visualizer !== 'undefined' && Visualizer.onEnterView) {
+    Visualizer.onEnterView(extra);
+  }
 }
 
 
@@ -113,9 +123,10 @@ function attachNavListeners() {
 
         /* Read which view to switch to */
         var targetView = el.getAttribute('data-view');
+        var algoPref = el.getAttribute('data-algo');
 
         /* Switch the view */
-        showView(targetView);
+        showView(targetView, algoPref);
       });
     })(navItems[i]);
   }
@@ -346,7 +357,7 @@ function init() {
 
   /* Log a friendly message to the browser console */
   console.log(
-    '%c★ CelebrityFinder — Phase 1 loaded successfully',
+    '%c★ CelebrityFinder — Ready',
     'color: #E6002D; font-weight: bold; font-size: 14px;'
   );
   console.log('Navigation, theme switching, and mobile menu are active.');

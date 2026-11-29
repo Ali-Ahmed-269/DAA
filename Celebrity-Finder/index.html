@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Celebrity Finder — DAA Project</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 <body>
 
@@ -95,9 +95,9 @@
 
         <!-- CTA Buttons -->
         <div class="hero__actions">
-          <!-- Play Game — disabled placeholder until Phase 3 -->
-          <button class="btn btn--primary btn--lg" disabled title="Coming in Phase 3">
-            ▶ Play Game
+          <button class="btn btn--primary btn--lg" data-view="play">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            Play Game
           </button>
           <button class="btn btn--outline btn--lg" data-view="algorithms">
             Open Algorithm Lab
@@ -182,16 +182,17 @@
             </div>
           </div>
           <p class="algo-card__desc">
-            Compare every ordered pair (i, j). If person i knows person j — i is eliminated.
-            If person j does not know person i — j is eliminated. The last candidate is verified.
+            Treat each person in turn as a possible celebrity. Reject them if they know
+            anyone, or if anyone does not know them. The first person who survives every
+            check is the celebrity. If nobody survives, there is no celebrity.
           </p>
           <div class="algo-card__steps">
-            <span class="step-pill">1. Pair all people</span>
-            <span class="step-pill">2. Apply know-rule</span>
-            <span class="step-pill">3. Verify survivor</span>
+            <span class="step-pill">1. Pick a candidate</span>
+            <span class="step-pill">2. Test both conditions</span>
+            <span class="step-pill">3. Reject or accept</span>
           </div>
-          <button class="btn btn--primary algo-card__btn" disabled>
-            Visualization coming soon
+          <button class="btn btn--primary algo-card__btn" data-view="visualizer" data-algo="brute-force">
+            Open visualizer
           </button>
         </article>
 
@@ -217,8 +218,8 @@
             <span class="step-pill">2. One survivor remains</span>
             <span class="step-pill">3. Verify candidate</span>
           </div>
-          <button class="btn btn--primary algo-card__btn" disabled>
-            Visualization coming soon
+          <button class="btn btn--primary algo-card__btn" data-view="visualizer" data-algo="brute-force">
+            Open visualizer
           </button>
         </article>
 
@@ -243,18 +244,21 @@
               <td><span class="badge badge--green">Θ(n)</span></td>
               <td><span class="badge badge--red">Θ(n²)</span></td>
               <td>O(1)</td>
-              <td>see actual count</td>
+              <td>2(n-1) best · (n-1)(n+4)/2 on the worst-case preset</td>
             </tr>
             <tr>
               <td>Elimination (Decrease &amp; Conquer)</td>
               <td><span class="badge badge--green">Θ(n)</span></td>
               <td><span class="badge badge--green">Θ(n)</span></td>
               <td>O(1)</td>
-              <td>≤ 3(n−1)</td>
+              <td>≤ 3(n-1)</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p class="play-section-hint" style="margin-top: 0.75rem;">
+        Query counts are measured from real KNOWS() calls. The worst-case preset is the input from Assignment #3, not the only input that gives Θ(n²) for Brute Force.
+      </p>
 
     </section><!-- /#view-algorithms -->
 
@@ -348,7 +352,7 @@
             <li>Score tracking</li>
             <li>Efficiency rating</li>
           </ul>
-          <button class="btn btn--primary" disabled>Coming soon</button>
+          <button class="btn btn--primary" data-view="play">Play Now</button>
         </div>
 
         <div class="mode-card mode-card--algo">
@@ -443,12 +447,12 @@
           </div>
         </div>
 
-        <div class="roadmap-item" role="listitem">
+        <div class="roadmap-item roadmap-item--done" role="listitem">
           <div class="roadmap-item__dot" aria-hidden="true"></div>
           <div class="roadmap-item__content">
             <span class="roadmap-item__phase">Phase 3</span>
             <span class="roadmap-item__title">Player Mode</span>
-            <span class="roadmap-item__status">Upcoming</span>
+            <span class="roadmap-item__status roadmap-item__status--done">Complete</span>
           </div>
         </div>
 
@@ -492,6 +496,329 @@
 
     </section><!-- /#view-about -->
 
+
+    <!-- ─────────────────────────────────────────
+         VIEW: PLAY (Player Mode — not a nav item)
+    ───────────────────────────────────────── -->
+    <section class="view" id="view-play" aria-labelledby="play-heading" hidden>
+
+      <!-- SCREEN 1: SETUP -->
+      <div class="play-screen" id="play-setup">
+        <div class="page-header">
+          <h2 class="page-header__title" id="play-heading">Player Mode</h2>
+          <p class="page-header__sub">
+            Choose a difficulty to start finding the celebrity using binary KNOWS questions.
+          </p>
+        </div>
+
+        <div class="difficulty-grid" role="list" aria-label="Difficulty levels">
+          <button type="button" class="difficulty-card" data-difficulty="easy" role="listitem">
+            <span class="difficulty-card__badge badge badge--green">Easy</span>
+            <h3 class="difficulty-card__title">5 People</h3>
+            <p class="difficulty-card__desc">Auto-elimination hints are ON to guide your deduction.</p>
+          </button>
+
+          <button type="button" class="difficulty-card" data-difficulty="medium" role="listitem">
+            <span class="difficulty-card__badge badge badge--yellow">Medium</span>
+            <h3 class="difficulty-card__title">8 People</h3>
+            <p class="difficulty-card__desc">Hints OFF — track suspects and rejections manually.</p>
+          </button>
+
+          <button type="button" class="difficulty-card" data-difficulty="hard" role="listitem">
+            <span class="difficulty-card__badge badge badge--red">Hard</span>
+            <h3 class="difficulty-card__title">12 People</h3>
+            <p class="difficulty-card__desc">Hints OFF — large crowd, pure algorithmic deduction.</p>
+          </button>
+        </div>
+      </div><!-- /#play-setup -->
+
+
+      <!-- SCREEN 2: GAME -->
+      <div class="play-screen" id="play-game" hidden>
+        <div class="play-topbar">
+          <div class="play-topbar__info">
+            <span class="badge badge--red" id="play-difficulty-badge">Easy</span>
+            <span class="play-counter" id="play-question-count">Questions: 0</span>
+            <span class="play-hints-pill" id="play-hints-badge">Auto-hints on</span>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="play-new-game-btn">
+            Give up / New game
+          </button>
+        </div>
+
+        <div class="play-layout">
+          <!-- Left: People Grid -->
+          <div class="play-people-section">
+            <h3 class="play-section-heading">Group Members</h3>
+            <p class="play-section-hint">Click cards to pick Person A and Person B, or use the dropdowns.</p>
+            <div class="people-grid" id="play-people-grid" aria-label="People in the group"></div>
+          </div>
+
+          <!-- Right: Ask, Answer, History, Guess -->
+          <div class="play-controls-section">
+
+            <!-- Ask Panel -->
+            <div class="play-panel" id="play-ask-panel">
+              <h3 class="play-panel__title">Ask a Question</h3>
+              <div class="ask-selectors">
+                <div class="ask-field">
+                  <label class="ask-label" for="ask-person-a">Person A</label>
+                  <select class="play-select" id="ask-person-a"></select>
+                </div>
+                <div class="ask-field">
+                  <label class="ask-label" for="ask-person-b">Person B</label>
+                  <select class="play-select" id="ask-person-b"></select>
+                </div>
+              </div>
+              <button type="button" class="btn btn--primary ask-btn" id="ask-submit-btn" disabled>
+                Does A know B?
+              </button>
+
+              <div class="answer-box" id="play-answer-box" aria-live="polite" hidden>
+                <div class="answer-box__question" id="play-answer-question"></div>
+                <div class="answer-box__verdict" id="play-answer-verdict"></div>
+                <div class="answer-box__note" id="play-answer-note" hidden>
+                  Already asked, no extra cost
+                </div>
+              </div>
+            </div>
+
+            <!-- Guess Panel -->
+            <div class="play-panel" id="play-guess-panel">
+              <h3 class="play-panel__title">Name the Celebrity</h3>
+              <div class="guess-row">
+                <select class="play-select" id="guess-select" aria-label="Name the celebrity"></select>
+                <button type="button" class="btn btn--outline" id="guess-submit-btn">
+                  Final Guess
+                </button>
+              </div>
+              <div class="guess-confirm" id="guess-confirm-box" hidden>
+                <span class="guess-confirm__text">Are you sure?</span>
+                <div class="guess-confirm__actions">
+                  <button type="button" class="btn btn--primary btn--sm" id="guess-confirm-yes">
+                    Confirm Guess
+                  </button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="guess-confirm-no">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- History Panel -->
+            <div class="play-panel" id="play-history-panel">
+              <h3 class="play-panel__title">Question History</h3>
+              <ul class="history-list" id="play-history-list">
+                <li class="history-empty">No questions asked yet.</li>
+              </ul>
+            </div>
+
+          </div><!-- /.play-controls-section -->
+        </div><!-- /.play-layout -->
+      </div><!-- /#play-game -->
+
+
+      <!-- SCREEN 3: RESULT -->
+      <div class="play-screen" id="play-result" hidden>
+        <div class="result-banner" id="result-banner" role="status" aria-live="polite">
+          <div class="result-banner__icon" id="result-banner-icon" aria-hidden="true"></div>
+          <div>
+            <h2 class="result-banner__title" id="result-banner-title"></h2>
+            <p class="result-banner__sub" id="result-banner-sub"></p>
+          </div>
+        </div>
+
+        <div class="result-stats" id="result-stats">
+          <div class="result-stat">
+            <span class="result-stat__label">Your Guess</span>
+            <span class="result-stat__value" id="res-guess"></span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat__label">Actual Answer</span>
+            <span class="result-stat__value" id="res-actual"></span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat__label">Questions Used</span>
+            <span class="result-stat__value" id="res-questions"></span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat__label">Benchmark 3(n−1)</span>
+            <span class="result-stat__value" id="res-par"></span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat__label">Min Proof</span>
+            <span class="result-stat__value" id="res-min-proof"></span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat__label">Efficiency Rating</span>
+            <span class="result-stat__value" id="res-efficiency"></span>
+          </div>
+        </div>
+
+        <div class="result-matrix-section">
+          <h3 class="section-title">Relationship Matrix</h3>
+          <p class="play-section-hint">
+            Rows ask, columns are asked. <span class="legend-yes">YES</span> = knows,
+            <span class="legend-no">NO</span> = does not know,
+            <span class="legend-celeb">Green</span> = celebrity.
+          </p>
+          <div class="result-matrix-wrap" id="result-matrix-wrap"></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn--primary" id="result-play-again">
+            Play Again
+          </button>
+          <button type="button" class="btn btn--outline" id="result-change-diff">
+            Change Difficulty
+          </button>
+          <button type="button" class="btn btn--ghost" id="result-back-home">
+            Back to Home
+          </button>
+        </div>
+      </div><!-- /#play-result -->
+
+    </section><!-- /#view-play -->
+
+
+    <!-- ─────────────────────────────────────────
+         VIEW: VISUALIZER (Algorithm Lab — not a nav item)
+    ───────────────────────────────────────── -->
+    <section class="view" id="view-visualizer" aria-labelledby="viz-heading" hidden>
+
+      <div class="viz-header">
+        <div>
+          <h2 class="page-header__title" id="viz-heading">Algorithm Visualizer</h2>
+          <p class="page-header__sub">Step through real algorithm execution and inspect every KNOWS() query.</p>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" data-view="algorithms">
+          Back to Algorithm Lab
+        </button>
+      </div>
+
+      <!-- Notice if an active player game was ended -->
+      <div class="viz-notice" id="viz-game-notice" role="status" hidden>
+        Running the lab ended your current game.
+      </div>
+
+      <!-- Counter mismatch error banner (if any) -->
+      <div class="viz-error-banner" id="viz-count-error" role="alert" hidden></div>
+
+      <!-- Setup Bar -->
+      <div class="viz-setup-bar" role="region" aria-label="Simulation setup">
+        <div class="viz-setup-group">
+          <span class="viz-setup-label">Algorithm</span>
+          <div class="viz-algo-toggle" role="group" aria-label="Choose algorithm">
+            <button type="button" class="viz-algo-btn is-active" data-viz-algo="brute-force" aria-pressed="true">
+              Brute Force
+            </button>
+            <button type="button" class="viz-algo-btn" data-viz-algo="elimination" aria-pressed="false">
+              Elimination
+            </button>
+          </div>
+        </div>
+
+        <div class="viz-setup-group">
+          <label class="viz-setup-label" for="viz-scenario-select">Scenario</label>
+          <select class="play-select" id="viz-scenario-select">
+            <option value="celebrity">Celebrity exists</option>
+            <option value="no-celebrity">No celebrity</option>
+            <option value="worst-case">Worst case</option>
+          </select>
+        </div>
+
+        <div class="viz-setup-group viz-setup-group--slider">
+          <label class="viz-setup-label" for="viz-n-slider">
+            Group size: <strong id="viz-n-value">6</strong>
+          </label>
+          <input type="range" id="viz-n-slider" class="viz-slider" min="4" max="10" value="6" />
+        </div>
+
+        <div class="viz-setup-action">
+          <button type="button" class="btn btn--primary" id="viz-run-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            Run
+          </button>
+        </div>
+      </div><!-- /.viz-setup-bar -->
+
+      <!-- Replay Controls -->
+      <div class="viz-controls-bar" role="region" aria-label="Replay controls">
+        <div class="viz-controls-btns">
+          <button type="button" class="btn btn--primary btn--sm" id="viz-play-btn" aria-pressed="false" disabled>
+            Play
+          </button>
+          <button type="button" class="btn btn--outline btn--sm" id="viz-step-back-btn" disabled>
+            Step back
+          </button>
+          <button type="button" class="btn btn--outline btn--sm" id="viz-step-fwd-btn" disabled>
+            Step forward
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="viz-reset-btn" disabled>
+            Reset
+          </button>
+        </div>
+
+        <div class="viz-controls-meta">
+          <label class="viz-speed-wrap" for="viz-speed-slider">
+            <span>Speed</span>
+            <input type="range" id="viz-speed-slider" class="viz-slider" min="1" max="10" value="6" />
+          </label>
+          <span class="play-counter" id="viz-question-count">Questions: 0</span>
+          <span class="viz-step-pos" id="viz-step-pos">Step 0 / 0</span>
+        </div>
+      </div><!-- /.viz-controls-bar -->
+
+      <!-- Main Stage: People Row + Caption -->
+      <div class="viz-stage">
+        <div class="viz-pair-banner" id="viz-pair-banner" aria-live="polite" hidden></div>
+        <div class="viz-people-row" id="viz-people-row" role="list" aria-label="People in simulation"></div>
+        <div class="viz-caption" id="viz-caption" aria-live="polite">
+          Select an algorithm, scenario, and group size, then click Run.
+        </div>
+      </div>
+
+      <!-- Final Result Panel (shown on last step) -->
+      <div class="viz-final-panel" id="viz-final-panel" hidden>
+        <div class="viz-final-stats">
+          <div class="result-stat">
+            <span class="result-stat__label">Result</span>
+            <span class="result-stat__value" id="viz-final-result"></span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat__label">Total Queries</span>
+            <span class="result-stat__value" id="viz-final-queries"></span>
+          </div>
+          <div class="result-stat" id="viz-final-formula-box" hidden>
+            <span class="result-stat__label" id="viz-final-formula-label">Formula</span>
+            <span class="result-stat__value" id="viz-final-formula-value"></span>
+          </div>
+        </div>
+        <div class="viz-final-actions">
+          <button type="button" class="btn btn--outline btn--sm" id="viz-show-matrix-btn" aria-expanded="false">
+            Show matrix
+          </button>
+        </div>
+        <div class="result-matrix-wrap viz-matrix-wrap" id="viz-matrix-wrap" hidden></div>
+      </div>
+
+      <!-- Bottom Split: Step Log + Actual Source -->
+      <div class="viz-bottom-grid">
+        <div class="play-panel viz-log-panel">
+          <h3 class="play-panel__title">Step Log</h3>
+          <ul class="viz-step-log" id="viz-step-log">
+            <li class="history-empty">No steps replayed yet.</li>
+          </ul>
+        </div>
+
+        <div class="play-panel viz-source-panel">
+          <h3 class="play-panel__title">Actual source</h3>
+          <pre class="viz-source-pre"><code id="viz-source-code"></code></pre>
+        </div>
+      </div>
+
+    </section><!-- /#view-visualizer -->
+
   </main><!-- /#main-content -->
 
 
@@ -507,9 +834,14 @@
     </div>
   </footer>
 
-  <!-- JavaScript — loaded at bottom so the DOM is ready -->
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Bump v=N whenever a CSS or JS file changes -->
+  <script src="js/data.js?v=2"></script>
+  <script src="js/game.js?v=2"></script>
+  <script src="js/player-ui.js?v=2"></script>
+  <script src="algorithms/bruteForce.js?v=2"></script>
+  <script src="algorithms/elimination.js?v=2"></script>
+  <script src="js/visualizer.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 
 </body>
 </html>
